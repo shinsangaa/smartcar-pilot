@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <title>pydeck</title>
+        <script src="https://api.tiles.mapbox.com/mapbox-gl-js/v1.13.0/mapbox-gl.js"></script>
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap-theme.min.css" />
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" />
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.14.0/dist/maplibre-gl.css" />
+    <script src='https://cdn.jsdelivr.net/npm/@deck.gl/jupyter-widget@~9.3.*/dist/index.js'></script>
+    <link rel="stylesheet" href=https://cdn.jsdelivr.net/npm/@deck.gl/widgets@~9.3.*/dist/stylesheet.css />
+    <style>
+    body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+#deck-container {
+  width: 100vw;
+  height: 100vh;
+}
+
+#deck-container canvas {
+  z-index: 1;
+  background: none;
+}
+
+#deck-container .error_text {
+  color: red;
+  background: none;
+  position: absolute;
+  z-index: 100;
+}
+    </style>
+  </head>
+  <body>
+    <div id="deck-container">
+    </div>
+  </body>
+  <script>
+    const container = document.getElementById('deck-container');
+    const jsonInput = {
+  "initialViewState": {
+    "bearing": 10,
+    "latitude": 37.515,
+    "longitude": 127.02,
+    "pitch": 48,
+    "zoom": 11.2
+  },
+  "layers": [
+    {
+      "@@type": "PathLayer",
+      "data": [
+        {
+          "car_id": "CAR-001",
+          "color": [
+            0,
+            255,
+            200,
+            240
+          ],
+          "path": [
+            [
+              127.0276,
+              37.4979
+            ],
+            [
+              127.035,
+              37.502
+            ],
+            [
+              127.045,
+              37.508
+            ],
+            [
+              127.058,
+              37.511
+            ],
+            [
+              127.08,
+              37.515
+            ],
+            [
+              127.1001,
+              37.5133
+            ]
+          ],
+          "route_name": "\uac15\ub0a8-\uc0bc\uc131 \ud14c\ud5e4\ub780\ub85c \uc21c\ud658",
+          "tooltip_info": "\ud83d\udee3\ufe0f [CAR-001] \uac15\ub0a8-\uc0bc\uc131 \ud14c\ud5e4\ub780\ub85c \uc21c\ud658 \uada4\uc801"
+        },
+        {
+          "car_id": "CAR-002",
+          "color": [
+            255,
+            180,
+            0,
+            240
+          ],
+          "path": [
+            [
+              126.9242,
+              37.5216
+            ],
+            [
+              126.932,
+              37.525
+            ],
+            [
+              126.94,
+              37.535
+            ],
+            [
+              126.95,
+              37.54
+            ],
+            [
+              126.955,
+              37.55
+            ]
+          ],
+          "route_name": "\uc5ec\uc758\ub3c4 \uae08\uc735\ub85c-\ub9c8\ud3ec\ub300\uad50",
+          "tooltip_info": "\ud83d\udee3\ufe0f [CAR-002] \uc5ec\uc758\ub3c4 \uae08\uc735\ub85c-\ub9c8\ud3ec\ub300\uad50 \uada4\uc801"
+        },
+        {
+          "car_id": "CAR-003",
+          "color": [
+            255,
+            50,
+            100,
+            240
+          ],
+          "path": [
+            [
+              126.9769,
+              37.576
+            ],
+            [
+              126.985,
+              37.57
+            ],
+            [
+              126.992,
+              37.571
+            ],
+            [
+              127.001,
+              37.5705
+            ],
+            [
+              127.008,
+              37.565
+            ]
+          ],
+          "route_name": "\uad11\ud654\ubb38-\uc885\ub85c \uc5ed\uc0ac\ub3c4\uc2ec",
+          "tooltip_info": "\ud83d\udee3\ufe0f [CAR-003] \uad11\ud654\ubb38-\uc885\ub85c \uc5ed\uc0ac\ub3c4\uc2ec \uada4\uc801"
+        },
+        {
+          "car_id": "CAR-004",
+          "color": [
+            50,
+            150,
+            255,
+            240
+          ],
+          "path": [
+            [
+              127.1119,
+              37.3948
+            ],
+            [
+              127.105,
+              37.401
+            ],
+            [
+              127.115,
+              37.405
+            ],
+            [
+              127.12,
+              37.398
+            ],
+            [
+              127.112,
+              37.3945
+            ]
+          ],
+          "route_name": "\ud310\uad50 \ud14c\ud06c\ub178\ubc38\ub9ac \uc154\ud2c0",
+          "tooltip_info": "\ud83d\udee3\ufe0f [CAR-004] \ud310\uad50 \ud14c\ud06c\ub178\ubc38\ub9ac \uc154\ud2c0 \uada4\uc801"
+        },
+        {
+          "car_id": "CAR-005",
+          "color": [
+            0,
+            255,
+            128,
+            240
+          ],
+          "path": [
+            [
+              126.97,
+              37.515
+            ],
+            [
+              127.0,
+              37.525
+            ],
+            [
+              127.03,
+              37.53
+            ],
+            [
+              127.06,
+              37.528
+            ],
+            [
+              127.09,
+              37.525
+            ]
+          ],
+          "route_name": "\uc62c\ub9bc\ud53d\ub300\ub85c \uace0\uc18d \uc21c\ud56d",
+          "tooltip_info": "\ud83d\udee3\ufe0f [CAR-005] \uc62c\ub9bc\ud53d\ub300\ub85c \uace0\uc18d \uc21c\ud56d \uada4\uc801"
+        },
+        {
+          "car_id": "CAR-006",
+          "color": [
+            255,
+            100,
+            255,
+            240
+          ],
+          "path": [
+            [
+              127.045,
+              37.545
+            ],
+            [
+              127.056,
+              37.544
+            ],
+            [
+              127.062,
+              37.5445
+            ],
+            [
+              127.068,
+              37.548
+            ],
+            [
+              127.075,
+              37.54
+            ]
+          ],
+          "route_name": "\uc131\uc218 IT\ubc38\ub9ac-\uc11c\uc6b8\uc232",
+          "tooltip_info": "\ud83d\udee3\ufe0f [CAR-006] \uc131\uc218 IT\ubc38\ub9ac-\uc11c\uc6b8\uc232 \uada4\uc801"
+        },
+        {
+          "car_id": "CAR-007",
+          "color": [
+            255,
+            220,
+            50,
+            240
+          ],
+          "path": [
+            [
+              126.89,
+              37.578
+            ],
+            [
+              126.892,
+              37.58
+            ],
+            [
+              126.885,
+              37.575
+            ],
+            [
+              126.898,
+              37.568
+            ],
+            [
+              126.905,
+              37.565
+            ]
+          ],
+          "route_name": "\uc0c1\uc554 DMC \uc790\uc728\uc8fc\ud589 \uc2dc\ubc94\uc9c0\uad6c",
+          "tooltip_info": "\ud83d\udee3\ufe0f [CAR-007] \uc0c1\uc554 DMC \uc790\uc728\uc8fc\ud589 \uc2dc\ubc94\uc9c0\uad6c \uada4\uc801"
+        },
+        {
+          "car_id": "CAR-008",
+          "color": [
+            255,
+            120,
+            0,
+            240
+          ],
+          "path": [
+            [
+              126.965,
+              37.53
+            ],
+            [
+              126.975,
+              37.534
+            ],
+            [
+              126.985,
+              37.535
+            ],
+            [
+              126.994,
+              37.5345
+            ],
+            [
+              127.002,
+              37.538
+            ]
+          ],
+          "route_name": "\uc6a9\uc0b0 \uad6d\uc81c\uc5c5\ubb34\uc9c0\uad6c-\uc774\ud0dc\uc6d0",
+          "tooltip_info": "\ud83d\udee3\ufe0f [CAR-008] \uc6a9\uc0b0 \uad6d\uc81c\uc5c5\ubb34\uc9c0\uad6c-\uc774\ud0dc\uc6d0 \uada4\uc801"
+        },
+        {
+          "car_id": "CAR-009",
+          "color": [
+            150,
+            100,
+            255,
+            240
+          ],
+          "path": [
+            [
+              127.125,
+              37.505
+            ],
+            [
+              127.128,
+              37.495
+            ],
+            [
+              127.135,
+              37.485
+            ],
+            [
+              127.142,
+              37.478
+            ],
+            [
+              127.148,
+              37.475
+            ]
+          ],
+          "route_name": "\uc1a1\ud30c \uc704\ub840\uc2e0\ub3c4\uc2dc \uc21c\ud658",
+          "tooltip_info": "\ud83d\udee3\ufe0f [CAR-009] \uc1a1\ud30c \uc704\ub840\uc2e0\ub3c4\uc2dc \uc21c\ud658 \uada4\uc801"
+        },
+        {
+          "car_id": "CAR-010",
+          "color": [
+            0,
+            200,
+            255,
+            240
+          ],
+          "path": [
+            [
+              126.92,
+              37.555
+            ],
+            [
+              126.936,
+              37.556
+            ],
+            [
+              126.946,
+              37.557
+            ],
+            [
+              126.955,
+              37.558
+            ],
+            [
+              126.963,
+              37.56
+            ]
+          ],
+          "route_name": "\ub9c8\ud3ec-\uc2e0\ucd0c \ub300\ud559\ub85c \uc790\uc728\uc8fc\ud589",
+          "tooltip_info": "\ud83d\udee3\ufe0f [CAR-010] \ub9c8\ud3ec-\uc2e0\ucd0c \ub300\ud559\ub85c \uada4\uc801"
+        }
+      ],
+      "getColor": "@@=color",
+      "getPath": "@@=path",
+      "getWidth": 6,
+      "id": "0cf78b66-2d61-4429-b3cd-4bbcbc0ab315",
+      "pickable": true,
+      "widthMinPixels": 4,
+      "widthScale": 20
+    },
+    {
+      "@@type": "ScatterplotLayer",
+      "data": [
+        {
+          "car_id": "CAR-001",
+          "color": [
+            0,
+            255,
+            200
+          ],
+          "lat": 37.5133,
+          "lng": 127.1001,
+          "speed": 88.5,
+          "tooltip_info": "\ud83d\ude97 [CAR-001] \uc7a0\uc2e4\uc5ed \ud1b5\uacfc\uc911 | \uc2dc\uc18d: 88.5 km/h"
+        },
+        {
+          "car_id": "CAR-002",
+          "color": [
+            255,
+            180,
+            0
+          ],
+          "lat": 37.55,
+          "lng": 126.955,
+          "speed": 62.0,
+          "tooltip_info": "\ud83d\ude97 [CAR-002] \uc544\ud604\uc5ed \uc9c4\uc785\uc911 | \uc2dc\uc18d: 62.0 km/h"
+        },
+        {
+          "car_id": "CAR-003",
+          "color": [
+            255,
+            50,
+            100
+          ],
+          "lat": 37.565,
+          "lng": 127.008,
+          "speed": 45.2,
+          "tooltip_info": "\ud83d\ude97 [CAR-003] DDP \ud1b5\uacfc\uc911 | \uc2dc\uc18d: 45.2 km/h"
+        },
+        {
+          "car_id": "CAR-004",
+          "color": [
+            50,
+            150,
+            255
+          ],
+          "lat": 37.3945,
+          "lng": 127.112,
+          "speed": 71.0,
+          "tooltip_info": "\ud83d\ude97 [CAR-004] \ud310\uad50\uc5ed \ud68c\ucc28\uc911 | \uc2dc\uc18d: 71.0 km/h"
+        },
+        {
+          "car_id": "CAR-005",
+          "color": [
+            0,
+            255,
+            128
+          ],
+          "lat": 37.525,
+          "lng": 127.09,
+          "speed": 94.0,
+          "tooltip_info": "\ud83d\ude97 [CAR-005] \uc62c\ub9bc\ud53d\ub300\ub85c \uc9c8\uc8fc | \uc2dc\uc18d: 94.0 km/h"
+        },
+        {
+          "car_id": "CAR-006",
+          "color": [
+            255,
+            100,
+            255
+          ],
+          "lat": 37.54,
+          "lng": 127.075,
+          "speed": 55.4,
+          "tooltip_info": "\ud83d\ude97 [CAR-006] \ub69d\uc12c\uc720\uc6d0\uc9c0 \uc21c\ud658 | \uc2dc\uc18d: 55.4 km/h"
+        },
+        {
+          "car_id": "CAR-007",
+          "color": [
+            255,
+            220,
+            50
+          ],
+          "lat": 37.565,
+          "lng": 126.905,
+          "speed": 48.0,
+          "tooltip_info": "\ud83d\ude97 [CAR-007] \uc0c1\uc554 \ud558\ub298\uacf5\uc6d0 | \uc2dc\uc18d: 48.0 km/h"
+        },
+        {
+          "car_id": "CAR-008",
+          "color": [
+            255,
+            120,
+            0
+          ],
+          "lat": 37.538,
+          "lng": 127.002,
+          "speed": 68.2,
+          "tooltip_info": "\ud83d\ude97 [CAR-008] \ud55c\ub0a8\ub3d9 \ubc29\uba74 | \uc2dc\uc18d: 68.2 km/h"
+        },
+        {
+          "car_id": "CAR-009",
+          "color": [
+            150,
+            100,
+            255
+          ],
+          "lat": 37.475,
+          "lng": 127.148,
+          "speed": 77.1,
+          "tooltip_info": "\ud83d\ude97 [CAR-009] \uc704\ub840 \uc911\uc559\uad11\uc7a5 | \uc2dc\uc18d: 77.1 km/h"
+        },
+        {
+          "car_id": "CAR-010",
+          "color": [
+            0,
+            200,
+            255
+          ],
+          "lat": 37.56,
+          "lng": 126.963,
+          "speed": 51.8,
+          "tooltip_info": "\ud83d\ude97 [CAR-010] \ucda9\uc815\ub85c\uc5ed \ud1b5\uacfc | \uc2dc\uc18d: 51.8 km/h"
+        }
+      ],
+      "getColor": "@@=color",
+      "getPosition": "@@=[lng, lat]",
+      "getRadius": 220,
+      "id": "25a93f92-0e02-441a-8e6b-5dabd9e86677",
+      "pickable": true,
+      "radiusMaxPixels": 14,
+      "radiusMinPixels": 6
+    },
+    {
+      "@@type": "ColumnLayer",
+      "autoHighlight": true,
+      "data": [
+        {
+          "height": 800,
+          "lat": 37.4979,
+          "lng": 127.0276,
+          "name": "\uac15\ub0a8 \ud14c\ud5e4\ub780 \ubc38\ub9ac",
+          "tooltip_info": "\ud83c\udfdb\ufe0f [\uac70\uc810 \ub79c\ub4dc\ub9c8\ud06c] \uac15\ub0a8 \ud14c\ud5e4\ub780 \ubc38\ub9ac (\uae30\ub465: 800m)"
+        },
+        {
+          "height": 1200,
+          "lat": 37.5133,
+          "lng": 127.1001,
+          "name": "\uc7a0\uc2e4 \ub86f\ub370\ud0c0\uc6cc \uac70\uc810",
+          "tooltip_info": "\ud83c\udfdb\ufe0f [\uac70\uc810 \ub79c\ub4dc\ub9c8\ud06c] \uc7a0\uc2e4 \ub86f\ub370\uc6d4\ub4dc\ud0c0\uc6cc (\uae30\ub465: 1,200m)"
+        },
+        {
+          "height": 900,
+          "lat": 37.5216,
+          "lng": 126.9242,
+          "name": "\uc5ec\uc758\ub3c4 IFC \uac70\uc810",
+          "tooltip_info": "\ud83c\udfdb\ufe0f [\uac70\uc810 \ub79c\ub4dc\ub9c8\ud06c] \uc5ec\uc758\ub3c4 IFC \uae08\uc735\uc13c\ud130 (\uae30\ub465: 900m)"
+        },
+        {
+          "height": 600,
+          "lat": 37.576,
+          "lng": 126.9769,
+          "name": "\uad11\ud654\ubb38 \uc5ed\uc0ac\ub3c4\uc2ec",
+          "tooltip_info": "\ud83c\udfdb\ufe0f [\uac70\uc810 \ub79c\ub4dc\ub9c8\ud06c] \uad11\ud654\ubb38 \uc138\uc885\ub300\ub85c \uc5ed\uc0ac\ub3c4\uc2ec (\uae30\ub465: 600m)"
+        },
+        {
+          "height": 750,
+          "lat": 37.3948,
+          "lng": 127.1119,
+          "name": "\ud310\uad50 \ud14c\ud06c\ub178\ubc38\ub9ac",
+          "tooltip_info": "\ud83c\udfdb\ufe0f [\uac70\uc810 \ub79c\ub4dc\ub9c8\ud06c] \ud310\uad50 AI \ud14c\ud06c\ub178\ubc38\ub9ac (\uae30\ub465: 750m)"
+        },
+        {
+          "height": 650,
+          "lat": 37.578,
+          "lng": 126.89,
+          "name": "\uc0c1\uc554 DMC \ubbf8\ub514\uc5b4\uc2dc\ud2f0",
+          "tooltip_info": "\ud83c\udfdb\ufe0f [\uac70\uc810 \ub79c\ub4dc\ub9c8\ud06c] \uc0c1\uc554 \ub514\uc9c0\ud138\ubbf8\ub514\uc5b4\uc2dc\ud2f0 (\uae30\ub465: 650m)"
+        }
+      ],
+      "elevationScale": 1,
+      "getElevation": "@@=height",
+      "getFillColor": [
+        70,
+        130,
+        240,
+        180
+      ],
+      "getPosition": "@@=[lng, lat]",
+      "id": "5aabd23f-48a4-4869-9240-a866ed7a540c",
+      "pickable": true,
+      "radius": 160
+    }
+  ],
+  "mapProvider": "carto",
+  "mapStyle": "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json",
+  "views": [
+    {
+      "@@type": "MapView",
+      "controller": true
+    }
+  ]
+};
+    const tooltip = {'html': "<div style='font-family: sans-serif; font-size: 13px; color: #fff; background-color: #0f172a; padding: 8px 12px; border-radius: 6px; border: 1px solid #38bdf8;'>{tooltip_info}</div>", 'style': {'color': 'white'}};
+    const customLibraries = null;
+    const configuration = null;
+
+    const deckInstance = createDeck({
+                  container,
+      jsonInput,
+      tooltip,
+      customLibraries,
+      configuration,
+          });
+
+  </script>
+</html>
